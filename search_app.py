@@ -1,5 +1,6 @@
 import os
 import re
+import openpyxl
 import pandas as pd
 import streamlit as st
 
@@ -63,8 +64,10 @@ def normalize_serial(val):
     s = re.sub(r"[^0-9]", "", s)
     return s.lstrip("0") or ("0" if s == "0" else "")
 
-def load_ward_data(ward_num, uploaded_file=None):
-   def parse_voter_list_sheet(ws):
+# ==========================================
+# ৩. এক্সেল ফাইল পার্সার (Raw + Print-Ready Book উভয়ই)
+# ==========================================
+def parse_voter_list_sheet(ws):
     """Print-Ready Book এর 'Voter List' শিট থেকে ভোটার ও বাড়ির তথ্য বের করা"""
     records = []
     current_house = ""
@@ -76,8 +79,6 @@ def load_ward_data(ward_num, uploaded_file=None):
             txt = cell_val.strip()
             if "বাড়ি:" in txt and "|" in txt:
                 current_house = txt.split("বাড়ি:", 1)[1].split("|")[0].strip()
-                if re.match(r'^\d+\.\s*', current_house):
-                    pass
             elif "পুরুষ ভোটার তালিকা" in txt:
                 current_gender = "পুরুষ"
             elif "মহিলা ভোটার তালিকা" in txt:
@@ -113,7 +114,6 @@ def load_ward_data(ward_num, uploaded_file=None):
 
 @st.cache_data(show_spinner=False)
 def load_ward_data(ward_num, uploaded_file=None):
-    import openpyxl
     if uploaded_file is not None:
         source = uploaded_file
     else:
@@ -124,7 +124,6 @@ def load_ward_data(ward_num, uploaded_file=None):
             return None
         source = path
 
-    # আগে দেখি সাধারণ কলামওয়ালা এক্সেল কি না
     xl = pd.ExcelFile(source)
     if "Voter List" in xl.sheet_names:
         wb = openpyxl.load_workbook(source, data_only=True, read_only=True)
@@ -140,7 +139,7 @@ def load_ward_data(ward_num, uploaded_file=None):
     return df
 
 # ==========================================
-# ৩. হেডার ও ইনপুট সেকশন
+# ৪. হেডার ও ইনপুট সেকশন
 # ==========================================
 st.markdown("""
 <div class="hero-box">
@@ -149,7 +148,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# সাইডবারে ফাইল আপলোড করার অপশন (data/ ফোল্ডারে না থাকলে)
 with st.sidebar:
     st.markdown("### 📂 ডেটা ফাইল (ঐচ্ছিক)")
     st.caption("GitHub-এ `data/ward_1.xlsx` ... `ward_9.xlsx` রাখলে অটোমেটিক লোড হবে। না থাকলে এখান থেকে আপলোড করেও সার্চ করতে পারবেন।")
@@ -166,7 +164,7 @@ with c3:
 search_btn = st.button("🔍 ওই বাড়ির সবাইকে খুঁজুন", use_container_width=True, type="primary")
 
 # ==========================================
-# ৪. সার্চ ও রেজাল্ট প্রদর্শন
+# ৫. সার্চ ও রেজাল্ট প্রদর্শন
 # ==========================================
 if search_btn or serial_input:
     df = load_ward_data(ward_num, uploaded_excel)
