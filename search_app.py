@@ -143,6 +143,9 @@ def load_ward_data(ward_num, uploaded_file=None):
 # ==========================================
 st.markdown("""
 <div class="hero-box">
+    <div style="font-size: 0.9rem; background: rgba(255,255,255,0.18); display: inline-block; padding: 3px 12px; border-radius: 20px; margin-bottom: 8px;">
+        সন্দ্বীপ পৌরসভা • সন্দ্বীপ উপজেলা, চট্টগ্রাম
+    </div>
     <h1>🏠 বাড়ি ভিত্তিক ভোটার সার্চ</h1>
     <p>ওয়ার্ড, লিঙ্গ ও যেকোনো একজন ভোটারের সিরিয়াল নম্বর দিয়ে ওই বাড়ির সকল পুরুষ ও মহিলা ভোটারদের তালিকা দেখুন।</p>
 </div>
