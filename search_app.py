@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 # ==========================================
-# ১. পেজ কনফিগারেশন ও মডার্ন স্টাইল
+# ১. পেজ কনফিগারেশন ও মডার্ন স্টাইল (Dark Mode Fix সহ)
 # ==========================================
 st.set_page_config(
     page_title="বাড়ি ভিত্তিক ভোটার সার্চ | সন্দ্বীপ পৌরসভা",
@@ -59,6 +59,7 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
 # ==========================================
 # ২. বাংলা <-> ইংরেজি সংখ্যা কনভার্টার
 # ==========================================
@@ -78,7 +79,6 @@ def normalize_serial(val):
 # ৩. এক্সেল ফাইল পার্সার (Raw + Print-Ready Book উভয়ই)
 # ==========================================
 def parse_voter_list_sheet(ws):
-    """Print-Ready Book এর 'Voter List' শিট থেকে ভোটার ও বাড়ির তথ্য বের করা"""
     records = []
     current_house = ""
     current_gender = ""
@@ -218,7 +218,7 @@ if search_btn or serial_input:
             </div>
             """, unsafe_allow_html=True)
 
-                        tab_m, tab_f = st.tabs([f"👨 পুরুষ ভোটার ({len(males)})", f"👩 মহিলা ভোটার ({len(females)})"])
+            tab_m, tab_f = st.tabs([f"👨 পুরুষ ভোটার ({len(males)})", f"👩 মহিলা ভোটার ({len(females)})"])
 
             def show_group(group_df):
                 for _, row in group_df.iterrows():
