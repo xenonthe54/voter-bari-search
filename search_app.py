@@ -69,6 +69,8 @@ def load_ward_data(ward_num, uploaded_file=None):
     else:
         path = os.path.join("data", f"ward_{ward_num}.xlsx")
         if not os.path.exists(path):
+            path = os.path.join("data", f"ward_{ward_num}.xlsx.xlsx")
+        if not os.path.exists(path):
             return None
         df = pd.read_excel(path)
     df["_norm_serial"] = df["সিরিয়াল"].apply(normalize_serial) if "সিরিয়াল" in df.columns else ""
