@@ -220,14 +220,14 @@ if search_btn or serial_input:
 
             tab_m, tab_f = st.tabs([f"👨 পুরুষ ভোটার ({len(males)})", f"👩 মহিলা ভোটার ({len(females)})"])
 
-            def show_group(group_df):
+                        def show_group(group_df):
                 for _, row in group_df.iterrows():
                     fh = f"পিতা: {row['পিতা']}" if pd.notna(row.get("পিতা")) and str(row.get("পিতা")).strip() != "" else f"স্বামী: {row.get('স্বামী', '')}"
                     st.markdown(f"""
                     <div class="voter-card">
                         <b>{row.get('সিরিয়াল', '')}. {row.get('নাম', '')}</b><br>
                         ভোটার নং: {row.get('ভোটার নং', '')} | {fh} | মাতা: {row.get('মাতা', '')}<br>
-                        {row.get('পেশা ও জন্মতারিখ', '')}
+                        {row.get('পেশা ও জন্মতারিখ', '')} | ঠিকানা: {row.get('পূর্ণ ঠিকানা', '')}
                     </div>
                     """, unsafe_allow_html=True)
 
