@@ -21,34 +21,44 @@ st.markdown("""
         background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #2563EB 100%);
         padding: 1.8rem 2rem;
         border-radius: 16px;
-        color: white;
+        color: #FFFFFF !important;
         margin-bottom: 1.5rem;
     }
-    .hero-box h1 { margin: 0 0 0.3rem 0; font-size: 2rem; color: #FFFFFF; }
-    .hero-box p { margin: 0; color: #DBEAFE; font-size: 1rem; }
+    .hero-box h1 { margin: 0 0 0.3rem 0; font-size: 2rem; color: #FFFFFF !important; }
+    .hero-box p { margin: 0; color: #DBEAFE !important; font-size: 1rem; }
     .voter-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1;
         border-left: 4px solid #2563EB;
         border-radius: 10px;
         padding: 0.9rem 1.1rem;
         margin-bottom: 0.7rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .voter-card b {
+        color: #0F172A !important;
     }
     .voter-card.highlight {
         background: #EFF6FF;
+        color: #0F172A !important;
         border-left: 5px solid #1D4ED8;
     }
     .stat-pill {
         background: #F1F5F9;
+        color: #0F172A !important;
         border-radius: 10px;
         padding: 0.7rem 1rem;
         text-align: center;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #CBD5E1;
+        margin-bottom: 0.5rem;
+    }
+    .stat-pill b, .stat-pill h3 {
+        color: #0F172A !important;
+        margin: 0.2rem 0;
     }
 </style>
 """, unsafe_allow_html=True)
-
 # ==========================================
 # ২. বাংলা <-> ইংরেজি সংখ্যা কনভার্টার
 # ==========================================
