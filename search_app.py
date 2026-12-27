@@ -64,16 +64,79 @@ def normalize_serial(val):
     return s.lstrip("0") or ("0" if s == "0" else "")
 
 def load_ward_data(ward_num, uploaded_file=None):
+   def parse_voter_list_sheet(ws):
+    """Print-Ready Book এর 'Voter List' শিট থেকে ভোটার ও বাড়ির তথ্য বের করা"""
+    records = []
+    current_house = ""
+    current_gender = ""
+    for row in ws.iter_rows(values_only=True):
+        for cell_val in row:
+            if not cell_val or not isinstance(cell_val, str):
+                continue
+            txt = cell_val.strip()
+            if "বাড়ি:" in txt and "|" in txt:
+                current_house = txt.split("বাড়ি:", 1)[1].split("|")[0].strip()
+                if re.match(r'^\d+\.\s*', current_house):
+                    pass
+            elif "পুরুষ ভোটার তালিকা" in txt:
+                current_gender = "পুরুষ"
+            elif "মহিলা ভোটার তালিকা" in txt:
+                current_gender = "মহিলা"
+            elif "নাম:" in txt and ("ভোটার নং:" in txt or "ভাটার নং:" in txt):
+                lines = [l.strip() for l in txt.split("\n") if l.strip()]
+                rec = {
+                    "সঠিক বাড়ির নাম": current_house,
+                    "লিঙ্গ": current_gender,
+                    "সিরিয়াল": "", "নাম": "", "ভোটার নং": "",
+                    "পিতা": "", "স্বামী": "", "মাতা": "",
+                    "পেশা ও জন্মতারিখ": "", "পূর্ণ ঠিকানা": ""
+                }
+                for l in lines:
+                    if "নাম:" in l and not rec["নাম"]:
+                        parts = l.split("নাম:", 1)
+                        rec["সিরিয়াল"] = parts[0].replace(".", "").strip()
+                        rec["নাম"] = parts[1].strip()
+                    elif "ভোটার নং:" in l or "ভাটার নং:" in l:
+                        rec["ভোটার নং"] = l.split("নং:", 1)[1].strip()
+                    elif "পিতা:" in l:
+                        rec["পিতা"] = l.split("পিতা:", 1)[1].strip()
+                    elif "স্বামী:" in l:
+                        rec["স্বামী"] = l.split("স্বামী:", 1)[1].strip()
+                    elif "মাতা:" in l:
+                        rec["মাতা"] = l.split("মাতা:", 1)[1].strip()
+                    elif "পেশা:" in l or "তারিখ:" in l:
+                        rec["পেশা ও জন্মতারিখ"] = l
+                    elif "ঠিকানা:" in l:
+                        rec["পূর্ণ ঠিকানা"] = l.split("ঠিকানা:", 1)[1].strip()
+                records.append(rec)
+    return pd.DataFrame(records)
+
+@st.cache_data(show_spinner=False)
+def load_ward_data(ward_num, uploaded_file=None):
+    import openpyxl
     if uploaded_file is not None:
-        df = pd.read_excel(uploaded_file)
+        source = uploaded_file
     else:
         path = os.path.join("data", f"ward_{ward_num}.xlsx")
         if not os.path.exists(path):
             path = os.path.join("data", f"ward_{ward_num}.xlsx.xlsx")
         if not os.path.exists(path):
             return None
-        df = pd.read_excel(path)
-    df["_norm_serial"] = df["সিরিয়াল"].apply(normalize_serial) if "সিরিয়াল" in df.columns else ""
+        source = path
+
+    # আগে দেখি সাধারণ কলামওয়ালা এক্সেল কি না
+    xl = pd.ExcelFile(source)
+    if "Voter List" in xl.sheet_names:
+        wb = openpyxl.load_workbook(source, data_only=True, read_only=True)
+        df = parse_voter_list_sheet(wb["Voter List"])
+        wb.close()
+    else:
+        df = pd.read_excel(source)
+
+    if "সিরিয়াল" in df.columns:
+        df["_norm_serial"] = df["সিরিয়াল"].apply(normalize_serial)
+    else:
+        df["_norm_serial"] = ""
     return df
 
 # ==========================================
