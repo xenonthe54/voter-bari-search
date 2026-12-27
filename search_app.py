@@ -218,9 +218,9 @@ if search_btn or serial_input:
             </div>
             """, unsafe_allow_html=True)
 
-            tab_m, tab_f = st.tabs([f"👨 পুরুষ ভোটার ({len(males)})", f"👩 মহিলা ভোটার ({len(females)})"])
+                        tab_m, tab_f = st.tabs([f"👨 পুরুষ ভোটার ({len(males)})", f"👩 মহিলা ভোটার ({len(females)})"])
 
-                        def show_group(group_df):
+            def show_group(group_df):
                 for _, row in group_df.iterrows():
                     fh = f"পিতা: {row['পিতা']}" if pd.notna(row.get("পিতা")) and str(row.get("পিতা")).strip() != "" else f"স্বামী: {row.get('স্বামী', '')}"
                     st.markdown(f"""
